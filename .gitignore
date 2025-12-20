@@ -35,3 +35,5 @@ out/
 *.out*
 .clang-format
 tabletinput
+ignored*
+input_*

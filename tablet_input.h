@@ -23,26 +23,27 @@ struct tablet_config {
   uint8_t buttonbyte;
   uint8_t hoverbyte;
   uint8_t parser;
+  uint8_t featuremode[2];
   double xscale;
   double yscale;
 };
 
 #ifndef DEBUG_LOGGING
-#define DEBUG_PRINT(...) while (0)
+#  define DEBUG_PRINT(...) while (0)
 #else
-#define DEBUG_PRINT(...)                                                                                                                             \
-  do {                                                                                                                                               \
-    printf(__VA_ARGS__);                                                                                                                             \
-  } while (0)
+#  define DEBUG_PRINT(...)                                                                                                                                \
+    do {                                                                                                                                                  \
+      printf(__VA_ARGS__);                                                                                                                                \
+    } while (0)
 #endif
 
 #ifndef DEBUG_RAWREPORT
-#define DEBUG_REPORT(...) while (0)
+#  define DEBUG_REPORT(...) while (0)
 #else
-#define DEBUG_REPORT(...)                                                                                                                            \
-  do {                                                                                                                                               \
-    print_hex_buffer(__VA_ARGS__);                                                                                                                   \
-  } while (0)
+#  define DEBUG_REPORT(...)                                                                                                                               \
+    do {                                                                                                                                                  \
+      print_hex_buffer(__VA_ARGS__);                                                                                                                      \
+    } while (0)
 #endif
 
 #ifdef __cplusplus

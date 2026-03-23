@@ -27,6 +27,9 @@ struct tablet_config get_tablet_mmconfig(int vendor, int product, char *matched_
   uint16_t res = 100;
 
   while ((fgets(line, 128, conf_file)) != NULL) {
+    if (line[0] == '#')
+      continue;
+
     char *key = strtok(line, "=");
     char *strvalue = strtok(NULL, "=");
 
@@ -74,6 +77,14 @@ struct tablet_config get_tablet_mmconfig(int vendor, int product, char *matched_
         prod_match = true;
       } else if (strcmp("res", key) == 0) {
         res = (uint16_t)value;
+      } else if (strcmp("featuremode", key) == 0) {
+        char *reportid = strtok(strvalue, ",");
+        char *mode = strtok(NULL, ",");
+
+        tablet_conf.featuremode[0] = (uint8_t)strtoul(reportid, NULL, 16);
+        tablet_conf.featuremode[1] = (uint8_t)strtoul(mode, NULL, 16);
+
+        printf("reportid %#02hhx, mode: %#02hhx\n", tablet_conf.featuremode[0], tablet_conf.featuremode[1]);
       }
 
       printf("%s=%f\n", key, value);

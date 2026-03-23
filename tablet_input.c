@@ -108,7 +108,6 @@ void parse_tablet_buffer(int buffer_fd, int tablet_fd, struct tablet_config tabl
 
     DEBUG_REPORT(buf, r);
 
-    // 0x10 check to filter reports seems to work for most models
     if (tablet.byteid ? tablet.byteid == buf[0] : buf[0] <= 0x10) {
       x = (buf[tablet.xbyte]) | ((buf[tablet.xbyte + 1]) << 8);
       y = (buf[tablet.ybyte]) | ((buf[tablet.ybyte + 1]) << 8);
@@ -125,6 +124,13 @@ void parse_tablet_buffer(int buffer_fd, int tablet_fd, struct tablet_config tabl
 void init_tablet(const char *name, const char *hidraw_path, struct tablet_config tablet, struct display_config display) {
   int tablet_input_fd = create_absolute_uinput_device(name, display.total_width, display.total_height);
   int buffer_fd = open_device_hidraw(hidraw_path);
+
+  if (tablet.featuremode[0]) {
+    // or override conf
+    uint8_t rep[2] = {tablet.featuremode[0], tablet.featuremode[1]};
+    printf("setting device feature to tablet mode 0x%d, 0x%d\n", rep[0], rep[1]);
+    ioctl(buffer_fd, HIDIOCSFEATURE(2), rep);
+  }
 
   switch (tablet.parser) {
   case STANDARD_PARSER:
